@@ -1,0 +1,7 @@
+const SHOTS = []; const GY = 870;
+const SOUTHK = { cols: ['#2f6fc4', '#2f6fc4'], belt: false, hair: 'short', hairCol: '#1d1a1f' }, NORTHK = { cols: ['#b5473a', '#b5473a'], belt: false, hair: 'short', hairCol: '#1d1a1f' };
+const OFFICER = { cols: ['#8a8657', '#8a8657'], belt: true, hat: 'officer' };
+const ui = ctx => ctx.setTransform(1, 0, 0, 1, 0, 0);
+const pop = (t, at, d = .4) => t <= at ? 1e-4 : Math.max(1e-4, backOut(clamp((t - at) / d)));
+function ringOn(ctx, x, y, rx, ry, t, at, dur = .6, col = '#ff4b3e') { if (t < at) return; ui(ctx); ctx.beginPath(); ctx.ellipse(x, y, rx, ry, -.1, -1.2, -1.2 + TAU * 1.04 * ease(clamp((t - at) / dur))); ctx.lineWidth = 9; ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.stroke(); }
+function arrowTo(ctx, x0, y0, x1, y1, t, at, col = '#fff') { if (t < at) return; const k = ease(clamp((t - at) / .4)); ui(ctx); const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 - 60; ctx.beginPath(); let px, py; for (let i = 0; i <= 20; i++) { const q = i / 20 * k; px = (1 - q) ** 2 * x0 + 2 * q * (1 - q) * mx + q * q * x1; py = (1 - q) ** 2 * y0 + 2 * q * (1 - q) * my + q * q * y1; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.lineWidth = 9; ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.stroke(); if (k > .9) { const a = Math.atan2(y1 - my, x1 - mx); for (const d of [2.5, -2.5]) line(ctx, x1, y1, x1 + Math.cos(a + d) * 34, y1 + Math.sin(a + d) * 34, 9, col); } }

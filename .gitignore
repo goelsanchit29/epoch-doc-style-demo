@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+**/seg/
+**/stills/
+**/sheets/
+**/silent.mp4
+**/mix.wav
+**/cues.json
+**/shots.json
+**/shotlist.json
+.env*
